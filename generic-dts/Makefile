@@ -47,6 +47,8 @@ DTC_INCLUDE :=
 # SOC independent common include
 DTC_INCLUDE += $(tegra-dtstree)/tegra/nv-public
 DTC_INCLUDE += $(tegra-dtstree)/tegra/nv-public/include/kernel
+DTC_INCLUDE += $(tegra-dtstree)/tegra/nv-public/include/nvidia-oot
+DTC_INCLUDE += $(tegra-dtstree)/tegra/nv-public/include/platforms
 
 # SOC T23X specific common include
 DTC_INCLUDE += $(tegra-dtstree)/t23x/nv-public/include/kernel
