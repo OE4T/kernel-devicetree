@@ -15,13 +15,17 @@ DTC_CPP_FLAGS += $(EXTRA_CPP_FLAGS)
 
 DTC_CPP_FLAGS += -DLINUX_VERSION=600 -DTEGRA_HOST1X_DT_VERSION=2 -DOS_LINUX
 
-ifneq ($(findstring ack_src,$(NV_BUILD_KERNEL_OPTIONS)),)
+ifdef CONFIG_TEGRA_SYSTEM_TYPE_ACK
+ifdef CONFIG_TEGRA_KLEAF_BUILD
+SOURCE_TOP := $(ROOT_DIR)
+else # !CONFIG_TEGRA_KLEAF_BUILD
 ifneq ($(TOP),)
 SOURCE_TOP := $(TOP)
 else
 $(error TOP is not defined)
 endif
-else
+endif # end of CONFIG_TEGRA_KLEAF_BUILD
+else # !CONFIG_TEGRA_SYSTEM_TYPE_ACK
 ifneq ($(TEGRA_TOP),)
 SOURCE_TOP := $(TEGRA_TOP)
 else ifneq ($(TOP),)
@@ -29,9 +33,13 @@ SOURCE_TOP := $(TOP)
 else
 $(error TEGRA_TOP or TOP is not defined)
 endif
-endif
+endif # end of CONFIG_TEGRA_SYSTEM_TYPE_ACK
 
+ifdef CONFIG_TEGRA_KLEAF_BUILD
+tegra-dtstree := $(SOURCE_TOP)/external/nvidia_dts/hardware/nvidia
+else
 tegra-dtstree := $(SOURCE_TOP)/hardware/nvidia
+endif
 
 # Get relative path for tegra-dtstree from this makefile
 null :=
@@ -41,7 +49,11 @@ obj-path-from-top := $(subst $(SOURCE_TOP),,$(obj-path))
 rel-top-path := $(subst /, $(space)/,$(obj-path-from-top))
 rel-top-path := $(patsubst /%,../,$(rel-top-path))
 rel-top-path := $(subst $(space),,$(rel-top-path))
+ifdef CONFIG_TEGRA_KLEAF_BUILD
+tegra-rel-dtstree := $(rel-top-path)/external/nvidia_dts/hardware/nvidia
+else
 tegra-rel-dtstree := $(rel-top-path)/hardware/nvidia
+endif
 
 DTC_INCLUDE :=
 # SOC independent common include
@@ -145,8 +157,14 @@ dtbs: $(DTB_OBJS) $(DTBO_OBJS) FORCE
 	if [ ! -z "$(DTBS_DTBOS)" ] ; then \
 		cp -u $(DTB_OBJS) $(DTBO_OBJS) $(obj)/dtbs/ ; \
 	fi
+ifdef CONFIG_TEGRA_KLEAF_BUILD
+	if [ -d $(obj)/external/nvidia_dts/hardware/ ] ; then \
+		rm -rf $(obj)/external/nvidia_dts/hardware/ ; \
+	fi
+else
 	if [ -d $(obj)/hardware/ ] ; then \
 		rm -rf $(obj)/hardware/ ; \
 	fi
+endif
 
 clean-files := *.dtb *.dtbo *.tmp
