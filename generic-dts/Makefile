@@ -69,6 +69,8 @@ DTC_INCLUDE += $(tegra-dtstree)/t23x/nv-public/include/platforms
 DTC_INCLUDE += $(tegra-dtstree)/t23x/nv-public
 DTC_INCLUDE += $(tegra-dtstree)/t264/nv-public/include/kernel-t264
 DTC_INCLUDE += $(tegra-dtstree)/t264/nv-public
+DTC_INCLUDE += $(tegra-dtstree)/t268/dts-public/include/kernel
+DTC_INCLUDE += $(tegra-dtstree)/t268/dts-public
 
 dtb-y :=
 dtbo-y :=
@@ -78,6 +80,7 @@ DTBO_LIST := $(dtbo-y)
 dtb-y :=
 fdts := $(tegra-dtstree)/t23x
 fdts += $(tegra-dtstree)/t264
+fdts += $(tegra-dtstree)/t268
 
 # Add internal SOCs to scan the DT makefiles
 ifneq ($(internal_soc_list),)
